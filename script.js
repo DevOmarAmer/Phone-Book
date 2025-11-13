@@ -1,9 +1,6 @@
 // Sample contacts data
 var contacts = [
-  { id: 1, name: "Mona Abdo", phone: "(202) 555-0001", email: "mona@email.com", gender: "female" },
-  { id: 2, name: "Karim Ali", phone: "(202) 555-0002", email: "karim@email.com", gender: "male" },
-  { id: 3, name: "Mohamed", phone: "(202) 555-0003", email: "mohamed@email.com", gender: "male" },
-  { id: 4, name: "Eman Ali", phone: "(202) 555-0004", email: "eman@email.com", gender: "female" }
+
 ];
 
 var currentContactId = null;
@@ -28,20 +25,23 @@ function renderContactList(filter) {
   for (var i = 0; i < filtered.length; i++) {
     var contact = filtered[i];
     var $li = $("<li class='contact-item'></li>");
+    // Use two <a> tags for jQuery Mobile's split-button listview
     $li.html(
-      "<div class='contact-name'>" + contact.name + "</div>" +
-      "<button class='call-btn' data-phone='" + contact.phone + "' data-name='" + contact.name + "'>Call</button>"
+      "<a href='#'>" + contact.name + "</a>" +
+      "<a href='#' class='call-btn' data-phone='" + contact.phone + "' data-name='" + contact.name + "'>Call</a>"
     );
     $li.data("contactId", contact.id);
     
     // Click on name to view details
-    $li.find(".contact-name").on("click", function() {
+    $li.find("a:first").on("click", function(e) {
+      e.preventDefault();
       var id = $(this).parent().data("contactId");
       showContactDetail(id);
     });
     
     // Click on call button to call
     $li.find(".call-btn").on("click", function(e) {
+      e.preventDefault();
       e.stopPropagation();
       var name = $(this).data("name");
       var phone = $(this).data("phone");
