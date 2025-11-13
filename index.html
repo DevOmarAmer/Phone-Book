@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Phone Book</title>
+    <link
+      rel="stylesheet"
+      href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+  </head>
+  <body>
+    <!-- Contact List Page -->
+    <div data-role="page" id="listPage">
+      <div data-role="header">
+        <h1>Contact List</h1>
+        <a href="#addPage" class="ui-btn-right" data-icon="plus">Add</a>
+      </div>
+      <div data-role="content">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Filter items..."
+        />
+        <ul id="contactList" data-role="listview" data-inset="true"></ul>
+      </div>
+    </div>
+
+    <!-- Contact Detail Page -->
+    <div data-role="page" id="detailPage">
+      <div data-role="header">
+        <a href="#listPage" data-icon="back">Back</a>
+        <h1 id="detailName"></h1>
+      </div>
+      <div data-role="content">
+        <div id="detailInfo"></div>
+        <div class="action-buttons">
+          <button id="deleteBtn">Delete</button>
+          <button id="editBtn">Edit</button>
+          <button id="callBtn">Call</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add/Edit Contact Page -->
+    <div data-role="page" id="addPage">
+      <div data-role="header">
+        <a href="#listPage" data-icon="back">Back</a>
+        <h1 id="formTitle">New Contact</h1>
+      </div>
+      <div data-role="content">
+        <form id="contactForm">
+          <label>Name:</label>
+          <input type="text" id="nameInput" required />
+          <span id="nameError" class="error"></span>
+
+          <label>Phone:</label>
+          <input type="tel" id="phoneInput" placeholder="(202) 555-5555" required />
+          <span id="phoneError" class="error"></span>
+
+          <label>Email:</label>
+          <input type="email" id="emailInput" />
+          <span id="emailError" class="error"></span>
+
+          <label>Gender:</label>
+          <select id="genderSelect">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+
+          <button type="submit" data-role="button">Save</button>
+          <a href="#listPage" data-role="button">Cancel</a>
+        </form>
+      </div>
+    </div>
+
+    <!-- Delete Confirmation Dialog -->
+    <div data-role="page" id="deleteDialog" data-dialog="true">
+      <div data-role="header">
+        <h1>Delete Contact?</h1>
+      </div>
+      <div data-role="content">
+        <p>Are you sure you want to delete this contact?</p>
+        <a href="#detailPage" data-role="button" data-rel="back">Cancel</a>
+        <button id="confirmDelete" data-role="button">Delete</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
